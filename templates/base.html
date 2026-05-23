@@ -58,9 +58,31 @@
 
     <!-- FOOTER -->
     <footer class="bg-light border-top mt-5 p-3">
-        <div class="container">
-            <small>ChatIA - Proyecto Django 2026</small>
+       
+        <div class="container d-flex justify-content-between">
+
+            <span>
+                ChatIA - Proyecto Django 2026
+            </span>
+
+            {% if request.user.is_authenticated %}
+
+                <span>
+
+                    Conversaciones:
+                    {{ request.user.conversations.count }}
+
+                    |
+
+                    Mensajes:
+                    {{ request.user.conversations.all.count }}
+
+                </span>
+
+            {% endif %}
+
         </div>
+        
     </footer>
 
 </body>
