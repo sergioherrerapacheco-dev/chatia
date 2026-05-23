@@ -28,7 +28,11 @@ SECRET_KEY = "django-insecure-98%+dxd*@d$e7k*&el#c!6#*(&c*aqv%o)%rq$fr5mh_c($jig
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "localhost",
+    "chatia-taxg.onrender.com",
+]
 
 
 # Application definition
