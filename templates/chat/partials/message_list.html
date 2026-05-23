@@ -1,0 +1,43 @@
+{% load markdown_extras %}
+{% for message in messages %}
+
+    <div
+        class="
+            d-flex
+            mb-3
+            {% if message.role == 'user' %}
+                justify-content-end
+            {% else %}
+                justify-content-start
+            {% endif %}
+        "
+    >
+
+        <div
+            class="
+                p-3
+                rounded
+                w-75
+                {% if message.role == 'user' %}
+                    bg-primary text-white
+                {% else %}
+                    bg-light border
+                {% endif %}
+            "
+        >
+
+            <strong>
+                {{ message.role }}
+            </strong>
+
+            <hr>
+
+            <p class="mb-0">
+                {{ message.content|markdownify }}
+            </p>
+
+        </div>
+
+    </div>
+
+{% endfor %}

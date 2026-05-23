@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row" style="height: 80vh;">
+
+    <!-- SIDEBAR -->
+    <div class="col-3 border-end">
+
+        <div class="d-flex justify-content-between align-items-center mt-3 mb-3">
+
+            <h4>Chats</h4>
+
+            <a
+                href="{% url 'new_conversation' %}"
+                class="btn btn-primary btn-sm"
+            >
+                +
+            </a>
+
+        </div>
+
+        {% for conv in request.user.conversations.all %}
+
+            <div class="mb-2">
+
+                <a
+                    href="{% url 'conversation_detail' conv.id %}"
+                    class="btn btn-light w-100 text-start"
+                >
+                    {{ conv.title }}
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- CHAT -->
+    <div class="col-9 d-flex flex-column">
+
+        <div class="mt-3 mb-3">
+
+            <h3>{{ conversation.title }}</h3>
+
+        </div>
+
+        <!-- MENSAJES -->
+        <div
+            id="message-container"
+            class="flex-grow-1 overflow-auto mb-3"
+            style="max-height: 65vh;"
+        >
+
+            {% include 'chat/partials/message_list.html' %}
+
+        </div>
+
+        <!-- FORM -->
+        <form
+            id="chat-form"
+            hx-post="{% url 'send_message' conversation.id %}"
+            hx-target="#message-container"
+            hx-swap="innerHTML"
+            method="post"
+            class="mb-3"
+        >
+
+            {% csrf_token %}
+
+            <textarea
+                name="content"
+                class="form-control mb-2"
+                rows="3"
+                placeholder="Escribe tu mensaje..."
+            ></textarea>
+
+            <button
+                type="submit"
+                class="btn btn-success"
+            >
+                Enviar
+            </button>
+
+            <div
+                id="loading"
+                class="alert alert-info mt-3"
+                style="display:none;"
+            >
+                La IA está pensando...
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+    const form = document.getElementById('chat-form');
+
+    form.addEventListener('submit', function() {
+
+        document
+            .getElementById('loading')
+            .style.display = 'block';
+    });
+
+    document.body.addEventListener('htmx:afterRequest', function() {
+
+        document
+            .getElementById('loading')
+            .style.display = 'none';
+    });
+
+</script>
+
+<script>
+
+    function scrollToBottom() {
+
+        const container =
+            document.getElementById('message-container');
+
+        container.scrollTop =
+            container.scrollHeight;
+    }
+
+    scrollToBottom();
+
+    document.body.addEventListener(
+        'htmx:afterSwap',
+        function(event) {
+        
+            if (event.target.id === "message-container") {
+
+                scrollToBottom();
+            }
+        }
+    );
+
+</script>
+
+{% endblock %}

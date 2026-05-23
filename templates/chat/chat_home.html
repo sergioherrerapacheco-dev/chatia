@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-4">
+
+    <h2>Mis conversaciones</h2>
+
+    <a href="{% url 'new_conversation' %}"
+       class="btn btn-primary">
+
+        Nueva conversación
+    </a>
+
+</div>
+
+{% if conversations %}
+
+    <div class="list-group">
+
+        {% for conversation in conversations %}
+
+            <a href="{% url 'conversation_detail' conversation.id %}"
+               class="list-group-item list-group-item-action">
+
+                {{ conversation.title }}
+
+            </a>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <p>No tienes conversaciones todavía.</p>
+
+{% endif %}
+
+{% endblock %}
